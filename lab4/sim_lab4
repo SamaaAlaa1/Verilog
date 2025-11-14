@@ -1,0 +1,124 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_00000178903aea40 .scope module, "adder_32" "adder_32" 2 21;
+ .timescale -9 -12;
+    .port_info 0 /OUTPUT 32 "Sum";
+    .port_info 1 /INPUT 32 "A";
+    .port_info 2 /INPUT 32 "B";
+    .port_info 3 /INPUT 1 "C";
+o00000178903fdfb8 .functor BUFZ 32, C4<zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz>; HiZ drive
+v00000178903a6e60_0 .net "A", 31 0, o00000178903fdfb8;  0 drivers
+o00000178903fdfe8 .functor BUFZ 32, C4<zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz>; HiZ drive
+v00000178903a6c40_0 .net "B", 31 0, o00000178903fdfe8;  0 drivers
+o00000178903fe018 .functor BUFZ 1, C4<z>; HiZ drive
+v00000178903faf40_0 .net "C", 0 0, o00000178903fe018;  0 drivers
+v00000178903fafe0_0 .net "Sum", 31 0, L_000001789044e370;  1 drivers
+v00000178903adc00_0 .net *"_ivl_0", 31 0, L_000001789044d010;  1 drivers
+v00000178903adca0_0 .net *"_ivl_2", 31 0, L_000001789044de70;  1 drivers
+L_000001789044e858 .functor BUFT 1, C4<0000000000000000000000000000000>, C4<0>, C4<0>, C4<0>;
+v00000178903acfc0_0 .net *"_ivl_5", 30 0, L_000001789044e858;  1 drivers
+L_000001789044d010 .arith/sum 32, o00000178903fdfb8, o00000178903fdfe8;
+L_000001789044de70 .concat [ 1 31 0 0], o00000178903fe018, L_000001789044e858;
+L_000001789044e370 .arith/sum 32, L_000001789044d010, L_000001789044de70;
+S_00000178903aebd0 .scope module, "and_32" "and_32" 2 5;
+ .timescale -9 -12;
+    .port_info 0 /OUTPUT 32 "Out";
+    .port_info 1 /INPUT 32 "A";
+    .port_info 2 /INPUT 32 "B";
+o00000178903fe1c8 .functor BUFZ 32, C4<zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz>; HiZ drive
+o00000178903fe1f8 .functor BUFZ 32, C4<zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz>; HiZ drive
+L_00000178903e7bc0 .functor AND 32, o00000178903fe1c8, o00000178903fe1f8, C4<11111111111111111111111111111111>, C4<11111111111111111111111111111111>;
+v000001789044c460_0 .net "A", 31 0, o00000178903fe1c8;  0 drivers
+v000001789044c500_0 .net "B", 31 0, o00000178903fe1f8;  0 drivers
+v000001789044b920_0 .net "Out", 31 0, L_00000178903e7bc0;  1 drivers
+S_00000178903ad8e0 .scope module, "full_adder" "full_adder" 3 12;
+ .timescale -9 -12;
+    .port_info 0 /OUTPUT 1 "sum";
+    .port_info 1 /OUTPUT 1 "carry";
+    .port_info 2 /INPUT 1 "x";
+    .port_info 3 /INPUT 1 "y";
+    .port_info 4 /INPUT 1 "z";
+L_00000178904a7260 .functor OR 1, L_00000178903e8100, L_00000178903e7e60, C4<0>, C4<0>;
+v000001789044b9c0_0 .net "c1", 0 0, L_00000178903e8100;  1 drivers
+v000001789044bd80_0 .net "c2", 0 0, L_00000178903e7e60;  1 drivers
+v000001789044c5a0_0 .net "carry", 0 0, L_00000178904a7260;  1 drivers
+v000001789044c640_0 .net "s1", 0 0, L_00000178903e7ca0;  1 drivers
+v000001789044be20_0 .net "sum", 0 0, L_00000178903e81e0;  1 drivers
+o00000178903fe2e8 .functor BUFZ 1, C4<z>; HiZ drive
+v000001789044c0a0_0 .net "x", 0 0, o00000178903fe2e8;  0 drivers
+o00000178903fe318 .functor BUFZ 1, C4<z>; HiZ drive
+v000001789044bba0_0 .net "y", 0 0, o00000178903fe318;  0 drivers
+o00000178903fe468 .functor BUFZ 1, C4<z>; HiZ drive
+v000001789044c000_0 .net "z", 0 0, o00000178903fe468;  0 drivers
+S_00000178903ad060 .scope module, "h1" "half_adder" 3 14, 3 6 0, S_00000178903ad8e0;
+ .timescale -9 -12;
+    .port_info 0 /OUTPUT 1 "sum";
+    .port_info 1 /OUTPUT 1 "carry";
+    .port_info 2 /INPUT 1 "a";
+    .port_info 3 /INPUT 1 "b";
+L_00000178903e7ca0 .functor XOR 1, o00000178903fe2e8, o00000178903fe318, C4<0>, C4<0>;
+L_00000178903e8100 .functor AND 1, o00000178903fe2e8, o00000178903fe318, C4<1>, C4<1>;
+v000001789044b880_0 .net "a", 0 0, o00000178903fe2e8;  alias, 0 drivers
+v000001789044bc40_0 .net "b", 0 0, o00000178903fe318;  alias, 0 drivers
+v000001789044ba60_0 .net "carry", 0 0, L_00000178903e8100;  alias, 1 drivers
+v000001789044c1e0_0 .net "sum", 0 0, L_00000178903e7ca0;  alias, 1 drivers
+S_00000178903ad1f0 .scope module, "h2" "half_adder" 3 15, 3 6 0, S_00000178903ad8e0;
+ .timescale -9 -12;
+    .port_info 0 /OUTPUT 1 "sum";
+    .port_info 1 /OUTPUT 1 "carry";
+    .port_info 2 /INPUT 1 "a";
+    .port_info 3 /INPUT 1 "b";
+L_00000178903e81e0 .functor XOR 1, L_00000178903e7ca0, o00000178903fe468, C4<0>, C4<0>;
+L_00000178903e7e60 .functor AND 1, L_00000178903e7ca0, o00000178903fe468, C4<1>, C4<1>;
+v000001789044bb00_0 .net "a", 0 0, L_00000178903e7ca0;  alias, 1 drivers
+v000001789044c320_0 .net "b", 0 0, o00000178903fe468;  alias, 0 drivers
+v000001789044c3c0_0 .net "carry", 0 0, L_00000178903e7e60;  alias, 1 drivers
+v000001789044bce0_0 .net "sum", 0 0, L_00000178903e81e0;  alias, 1 drivers
+S_00000178903ada70 .scope module, "nor_32" "nor_32" 2 17;
+ .timescale -9 -12;
+    .port_info 0 /OUTPUT 32 "Out";
+    .port_info 1 /INPUT 32 "A";
+    .port_info 2 /INPUT 32 "B";
+o00000178903fe6d8 .functor BUFZ 32, C4<zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz>; HiZ drive
+o00000178903fe708 .functor BUFZ 32, C4<zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz>; HiZ drive
+L_00000178904a6c40 .functor OR 32, o00000178903fe6d8, o00000178903fe708, C4<00000000000000000000000000000000>, C4<00000000000000000000000000000000>;
+L_00000178904a6bd0 .functor NOT 32, L_00000178904a6c40, C4<00000000000000000000000000000000>, C4<00000000000000000000000000000000>, C4<00000000000000000000000000000000>;
+v000001789044c6e0_0 .net "A", 31 0, o00000178903fe6d8;  0 drivers
+v000001789044c780_0 .net "B", 31 0, o00000178903fe708;  0 drivers
+v000001789044c140_0 .net "Out", 31 0, L_00000178904a6bd0;  1 drivers
+v000001789044bec0_0 .net *"_ivl_0", 31 0, L_00000178904a6c40;  1 drivers
+S_00000178903fac20 .scope module, "or_32" "or_32" 2 9;
+ .timescale -9 -12;
+    .port_info 0 /OUTPUT 32 "Out";
+    .port_info 1 /INPUT 32 "A";
+    .port_info 2 /INPUT 32 "B";
+o00000178903fe828 .functor BUFZ 32, C4<zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz>; HiZ drive
+o00000178903fe858 .functor BUFZ 32, C4<zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz>; HiZ drive
+L_00000178904a77a0 .functor OR 32, o00000178903fe828, o00000178903fe858, C4<00000000000000000000000000000000>, C4<00000000000000000000000000000000>;
+v000001789044bf60_0 .net "A", 31 0, o00000178903fe828;  0 drivers
+v000001789044c280_0 .net "B", 31 0, o00000178903fe858;  0 drivers
+v000001789044d0b0_0 .net "Out", 31 0, L_00000178904a77a0;  1 drivers
+S_00000178903fadb0 .scope module, "xor_32" "xor_32" 2 13;
+ .timescale -9 -12;
+    .port_info 0 /OUTPUT 32 "Out";
+    .port_info 1 /INPUT 32 "A";
+    .port_info 2 /INPUT 32 "B";
+o00000178903fe948 .functor BUFZ 32, C4<zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz>; HiZ drive
+o00000178903fe978 .functor BUFZ 32, C4<zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz>; HiZ drive
+L_00000178904a6a80 .functor XOR 32, o00000178903fe948, o00000178903fe978, C4<00000000000000000000000000000000>, C4<00000000000000000000000000000000>;
+v000001789044e2d0_0 .net "A", 31 0, o00000178903fe948;  0 drivers
+v000001789044ddd0_0 .net "B", 31 0, o00000178903fe978;  0 drivers
+v000001789044da10_0 .net "Out", 31 0, L_00000178904a6a80;  1 drivers
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "common/alu_32_modules.v";
+    "common/adders.v";

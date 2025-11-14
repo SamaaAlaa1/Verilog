@@ -1,0 +1,1 @@
+# COA Verilog Labs - Computer Organization and Architecture This repository contains Verilog implementations for the Computer Organization and Architecture labs, covering digital circuits from basic gates to a complete 32-bit ALU.

@@ -1,0 +1,198 @@
+
+*.vvp
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+*.vpd
+
+# Compiled simulation executables
+*_sim
+*_tb
+*_test
+sim
+simv
+a.out
+
+# Log files
+*.log
+*.rpt
+*.jou
+
+# Backup files
+*.bak
+*.tmp
+*~
+
+# =============================================
+# IDE and Editor Files
+# =============================================
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Vim
+*.swp
+*.swo
+.*.swp
+.*.swo
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Sublime Text
+*.sublime-*
+sublime-*
+
+# =============================================
+# Project Specific
+# =============================================
+
+# Simulation dumps
+dump.vcd
+waves.vcd
+test.vcd
+
+# Temporary files
+temp/
+tmp/
+
+# Output directories
+output/
+build/
+dist/
+
+# =============================================
+# Documentation
+# =============================================
+
+# Compiled documentation
+*.pdf
+*.doc
+*.docx
+
+# =============================================
+# Other Verilog/CAD Tools
+# =============================================
+
+# ModelSim
+*.wlf
+*.do
+modelsim.ini
+transcript
+work/
+
+# Quartus
+*.qpf
+*.qsf
+*.qws
+*.rpt
+*.smsg
+*.summary
+*.pin
+*.sof
+*.pof
+db/
+incremental_db/
+
+# Xilinx Vivado
+*.jou
+*.log
+*.str
+*.xpr
+*.zip
+*.xml
+*.html
+*.tcl
+*.dcp
+*.bit
+*.mcs
+*.prm
+.xil/
+.hw/
+.sim/
+.ip_user_files/
+
+# Xilinx ISE
+*.ngc
+*.ngd
+*.ncd
+*.bit
+*.mcs
+*.prj
+*.ucf
+*.ut
+*.lso
+*.bld
+*.xst
+*.srp
+*.gise
+*.unroutes
+xst/
+xlnx_auto_0_xdb/
+
+# Synopsys
+*.syn
+*.srs
+*.mr
+*.pvl
+*.tcl
+
+# =============================================
+# Binary and Object Files
+# =============================================
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+
+# =============================================
+# Package Files
+# =============================================
+*.tar
+*.tar.gz
+*.zip
+*.rar
+*.7z
+
+# =============================================
+# Environment and Configuration
+# =============================================
+.env
+.env.local
+.env.production
+
+# =============================================
+# Lab Specific (Comment out if you want to keep)
+# =============================================
+
+# Individual lab simulation outputs
+lab1/sim
+lab2/sim
+lab3/sim
+lab4/sim
+lab5/sim
+
+# Batch script outputs (Windows)
+*.bat.out
+
+# Shell script outputs
+*.sh.out
+
+
+# Ignore large test data files (if any)
+*.vcd.old
+*.vcd.gz
+
+# Ignore backup directories
+backup/
+old/
+
+# Ignore personal notes
+notes.txt
+todo.txt
